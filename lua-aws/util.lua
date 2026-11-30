@@ -277,10 +277,10 @@ if [ %s "%s" ]; then
 echo '1'
 else
 echo '0'
-fi
-]]):format(type or "-r", path)
-	local r = io.popen(cmd):read('*l')
-	return tonumber(r) ~= 0
+fi]]):format(path)
+		local r = io.popen(cmd):read('*a')
+		return tonumber(r) == 1
+	end
 end
 _M.search_path_with_lua_config = function (path)
 	local settings = _M.split(package.path, ';')
@@ -497,7 +497,7 @@ _M.date = {
 
 function _M.script_path()
    local str = debug.getinfo(2, "S").source:sub(2):gsub([[\]],[[/]])
-   local res = str:match("(.*/)")
+   local res = str:match("(.*)/")
    return res
 end
 

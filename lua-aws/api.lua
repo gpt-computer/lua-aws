@@ -6,16 +6,20 @@ local regionConfig = require('lua-aws.region_config')
 
 local get_endpoint_from_env = function ()
 	local ec2url = os.getenv('EC2_URL')
-	if not ec2url then
- 		error('neither config.endpoint given nor EC2_URL environment set.')
+	if not ec2url or ec2url == '' then
+ 		error('neither config.endpoint given nor EC2_URL, AWS_DEFAULT_REGION environment set.')
 	else
 		return ec2url:gsub('https?://ec2%.', '')
 	end
 end
 local get_region_from_env = function ()
 	local ec2url = os.getenv('EC2_URL')
-	if not ec2url then
-		error('neither config.region given nor EC2_URL environment set.')
+	if not ec2url or ec2url == '' then
+		local default_region = os.getenv('AWS_DEFAULT_REGION')
+		if not default_region or default_region == '' then
+			error('neither config.region given nor EC2_URL, AWS_DEFAULT_REGION environment set.')
+		end
+		return default_region
 	else
 		local region = false
 		ec2url:gsub('https?://ec2%.(.*)%.amazonaws.com.*', function (s)
