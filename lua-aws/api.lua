@@ -36,8 +36,7 @@ return class.AWS_API {
 		self._shapes = false
 
 		self._config = util.merge_table({}, self._service:aws():config())
-		-- if no endpoint configuration but can detect region, endpoint can be automatically generated
-		if not self._config.endpoint and not self:global_endpoint() and self:region() then
+		if not self._config.endpoint and not self:global_endpoint() and not os.getenv('EC2_URL') then
 			regionConfig(self)
 			self._config.endpoint = self:endpointFromTemplate(self._config.endpoint);
 		end
